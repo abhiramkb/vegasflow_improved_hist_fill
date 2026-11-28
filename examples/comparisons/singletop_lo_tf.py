@@ -280,6 +280,7 @@ if __name__ == "__main__":
     start = time.time()
     r = vegas_wrapper(singletop, dim, n_iter, ncalls)
     end = time.time()
+    print(f"Result: {r}")
     print(f"time (s): {end-start}")
 
     print(f"\n\nModified VegasFlow")
@@ -287,5 +288,6 @@ if __name__ == "__main__":
     start = time.time()
     rr = vegas_usshistfill_wrapper(singletop, dim, n_iter, ncalls)
     end = time.time()
+    print(f"Result: {r}")
     print(f"time (s): {end-start}")
 

@@ -71,7 +71,7 @@ genz_corner_peak_integrand.dimension = 3
 genz_corner_peak_integrand.expected_result = 0.000946969697
 
 if __name__ == "__main__":
-    ncalls = int(4e6)
+    ncalls = int(1e6)
     n_iter = 5
 
     integrand = genz_corner_peak_integrand
@@ -80,6 +80,7 @@ if __name__ == "__main__":
 
     print(f"***Running comparison between Stock VegasFlow and modified VegasFlow\n***with tf.unsorted_segment_sum histogram fill for integrand: {integrand.__name__}")
     print(f"***Expected result: {expected_result}")
+    print(f"***Using {n_iter} iterations with {ncalls} points each.")
 
     print(f"\nIntegrator: Stock VegasFlow")
     vegas_instance = VegasFlow(dim, ncalls, events_limit=int(7e4))
@@ -90,6 +91,7 @@ if __name__ == "__main__":
     start = time.time()
     result = vegas_instance.run_integration(n_iter)
     end = time.time()
+    print(f"Result: {result}")
     print(f"Vegas took: time (s): {end-start}")
     del(vegas_instance)
 
@@ -102,5 +104,6 @@ if __name__ == "__main__":
     start = time.time()
     result = vegas_instance.run_integration(n_iter)
     end = time.time()
+    print(f"Result: {result}")
     print(f"Vegas took: time (s): {end-start}")
     del(vegas_instance)
